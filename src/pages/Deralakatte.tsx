@@ -30,6 +30,7 @@ import reelVideo2 from "@/imports/ab_fit_2.mp4";
 import reelVideo3 from "@/imports/ab_fit_3.mp4";
 import reelVideo4 from "@/imports/ab_fit_4.mp4";
 import proteinHubBgVideo from "@/imports/ab_fit_5.mp4";
+import reviewsBgVideo from "@/imports/ab_fit_6.mp4";
 import abtImg from "@/imports/ABabt.jpeg";
 import eventFlyerImg from "@/imports/eventcard.png";
 import upcomingEvent1Img from "@/imports/upcoming event1.jpeg";
@@ -43,6 +44,7 @@ import GoogleReviewsBadge from "@/components/GoogleReviewsBadge";
 import FitnessCalculator from "@/components/FitnessCalculator";
 import InstagramReelsCarousel, { type ReelItem } from "@/components/InstagramReelsCarousel";
 import ActionPill from "@/components/ActionPill";
+import AboutPhotoSlider from "@/components/AboutPhotoSlider";
 
 // ─── THEME SYSTEM ─────────────────────────────────────────────────────────────
 type Colors = {
@@ -1873,14 +1875,16 @@ function About() {
               filter: "blur(10px)",
             }}
           />
-          <img
-            src={abtImg}
-            alt="Trainer at AB Fitness Hub"
-            className="relative w-full h-[440px] object-cover rounded-[20px]"
-            style={{
-              border: `1px solid ${c.orange}33`,
-              objectPosition: "center top",
-            }}
+          <AboutPhotoSlider
+            accent={c.orange}
+            intervalMs={1000}
+            images={[
+              { src: abtImg, alt: "AB Fitness Hub Deralakatte team celebration" },
+              { src: galleryImg1, alt: "Front desk & reception at AB Fitness Hub Deralakatte" },
+              { src: galleryImg3, alt: "Strength & resistance floor at Deralakatte" },
+              { src: galleryImg4, alt: "Free weights & cable zone at Deralakatte" },
+              { src: galleryImg5, alt: "Workout zone at AB Fitness Hub Deralakatte" },
+            ]}
           />
           <div
             className="absolute -bottom-5 -right-5 w-[108px] h-[108px] rounded-[20px] flex flex-col items-center justify-center text-white shadow-2xl"
@@ -4375,23 +4379,65 @@ function Reviews() {
   const visible = [0, 1, 2].map((offset) => REVIEWS[(active + offset) % total]);
 
   return (
-    <Section bg={c.surface} border>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section
+      className="relative py-16 md:py-24 overflow-hidden bg-black"
+      style={{ borderTop: `1px solid ${c.orange}22` }}
+    >
+      {/* Full-bleed muted looping background video (ab_fit_6.mp4) */}
+      <video
+        src={reviewsBgVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+      />
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(8,8,8,0.46) 0%, rgba(8,8,8,0.38) 50%, rgba(8,8,8,0.58) 100%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-12">
-          <SectionLabel text="Google Reviews" center />
-          <Heading center>
-            What Our <span style={{ color: c.orange }}>Members</span> Say
-          </Heading>
+          <p
+            className="text-[11px] font-bold uppercase tracking-[0.35em] mb-3 inline-flex items-center gap-3"
+            style={{ color: "#ff6a2b" }}
+          >
+            <span className="h-px w-8 rounded-full" style={{ background: "#ff6a2b" }} />
+            Google Reviews
+            <span className="h-px w-8 rounded-full" style={{ background: "#ff6a2b" }} />
+          </p>
+          <h2
+            className="font-black uppercase leading-none tracking-tight text-white"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontSize: "clamp(2.2rem, 5vw, 3.6rem)",
+              textShadow: "0 3px 18px rgba(0,0,0,0.6)",
+            }}
+          >
+            What Our <span style={{ color: "#ff5a1f" }}>Members</span> Say
+          </h2>
           <div className="flex items-center justify-center gap-1.5 mt-3">
             {Array(5)
               .fill(0)
               .map((_, i) => (
                 <Icon key={i} name="star" size={18} color="#f59e0b" />
               ))}
-            <span className="ml-2 text-[13px] font-bold" style={{ color: c.text }}>
+            <span
+              className="ml-2 text-[13px] font-bold text-white"
+              style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
+            >
               5.0
             </span>
-            <span className="text-[13px]" style={{ color: c.muted }}>
+            <span
+              className="text-[13px]"
+              style={{ color: "rgba(255,255,255,0.82)", textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}
+            >
               · 7 Google Reviews
             </span>
           </div>
@@ -4413,8 +4459,11 @@ function Reviews() {
         <div className="flex items-center justify-center gap-4">
           <button
             onClick={prev}
-            className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
-            style={{ background: c.card, border: `1px solid ${c.border}` }}
+            className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110 cursor-pointer backdrop-blur-md"
+            style={{
+              background: "rgba(255,255,255,0.92)",
+              border: "1px solid rgba(255,255,255,0.4)",
+            }}
             aria-label="Previous review"
           >
             <svg
@@ -4422,7 +4471,7 @@ function Reviews() {
               height="14"
               viewBox="0 0 24 24"
               fill="none"
-              stroke={c.muted}
+              stroke="#111111"
               strokeWidth="2.5"
               strokeLinecap="round"
             >
@@ -4435,11 +4484,11 @@ function Reviews() {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className="rounded-full transition-all duration-300"
+                className="rounded-full transition-all duration-300 cursor-pointer"
                 style={{
                   width: i === active ? 20 : 7,
                   height: 7,
-                  background: i === active ? c.orange : c.border,
+                  background: i === active ? "#ff4800" : "rgba(255,255,255,0.45)",
                 }}
                 aria-label={`Review ${i + 1}`}
               />
@@ -4448,8 +4497,11 @@ function Reviews() {
 
           <button
             onClick={next}
-            className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
-            style={{ background: c.card, border: `1px solid ${c.border}` }}
+            className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110 cursor-pointer backdrop-blur-md"
+            style={{
+              background: "rgba(255,255,255,0.92)",
+              border: "1px solid rgba(255,255,255,0.4)",
+            }}
             aria-label="Next review"
           >
             <svg
@@ -4457,7 +4509,7 @@ function Reviews() {
               height="14"
               viewBox="0 0 24 24"
               fill="none"
-              stroke={c.muted}
+              stroke="#111111"
               strokeWidth="2.5"
               strokeLinecap="round"
             >
@@ -4469,7 +4521,7 @@ function Reviews() {
         {/* Trust summary */}
         <TrustSummary c={c} />
       </div>
-    </Section>
+    </section>
   );
 }
 
