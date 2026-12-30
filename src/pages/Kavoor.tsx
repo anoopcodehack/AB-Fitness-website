@@ -3448,57 +3448,38 @@ function ReviewCard({
 
 function TrustSummary({ c }: { c: Colors }) {
   const points = [
-    { icon: "sparkle", color: c.cyan, label: "Great Equipment", sub: "Machines worth like heaven" },
-    {
-      icon: "shield",
-      color: c.lime,
-      label: "Clean Environment",
-      sub: "Especially clean and perfect",
-    },
-    { icon: "currency", color: c.orange, label: "Affordable Fees", sub: "For students and elders" },
-    { icon: "hands", color: c.cyan, label: "Friendly Atmosphere", sub: "Fun and organised" },
+    { icon: "sparkle", color: "#38bdf8", label: "Great Equipment", sub: "Top-grade machines" },
+    { icon: "shield", color: "#4ade80", label: "Clean Space", sub: "Well maintained daily" },
+    { icon: "currency", color: c.orange, label: "Affordable Fees", sub: "Student friendly" },
+    { icon: "hands", color: "#38bdf8", label: "Friendly Vibe", sub: "Supportive community" },
   ];
   return (
     <div
-      className="mt-10 rounded-[20px] p-6 sm:p-8"
-      style={{ background: c.card, border: `1px solid ${c.border}` }}
+      className="mt-7 rounded-[16px] px-4 py-3.5 sm:px-5 sm:py-4 backdrop-blur-md"
+      style={{
+        background: "rgba(10,10,10,0.52)",
+        border: "1px solid rgba(255,255,255,0.16)",
+      }}
     >
-      <div
-        className="text-[11px] font-black uppercase tracking-[0.3em] text-center mb-6"
-        style={{ color: c.muted }}
-      >
-        What Members Say
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {points.map((p) => (
-          <div
-            key={p.label}
-            className="group flex flex-col items-center text-center gap-3 p-4 rounded-[16px] transition-all duration-300 cursor-default hover:-translate-y-1"
-            style={{ border: `1px solid transparent` }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = p.color + "10";
-              el.style.borderColor = p.color + "33";
-              el.style.boxShadow = c.isDark ? `0 0 20px ${p.color}18` : `0 4px 16px ${p.color}22`;
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.background = "transparent";
-              el.style.borderColor = "transparent";
-              el.style.boxShadow = "none";
-            }}
-          >
+          <div key={p.label} className="flex items-center gap-2.5 min-w-0">
             <div
-              className="w-12 h-12 rounded-[14px] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-              style={{ background: p.color + "18" }}
+              className="w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0"
+              style={{ background: "rgba(255,255,255,0.08)" }}
             >
-              <Icon name={p.icon} size={24} color={p.color} />
+              <Icon name={p.icon} size={16} color={p.color} />
             </div>
-            <div className="font-bold text-[13px]" style={{ color: c.text }}>
-              {p.label}
-            </div>
-            <div className="text-[11px] font-light" style={{ color: c.muted }}>
-              {p.sub}
+            <div className="min-w-0">
+              <div className="font-semibold text-[12px] text-white leading-tight truncate">
+                {p.label}
+              </div>
+              <div
+                className="text-[10px] leading-tight truncate mt-0.5"
+                style={{ color: "rgba(255,255,255,0.68)" }}
+              >
+                {p.sub}
+              </div>
             </div>
           </div>
         ))}
