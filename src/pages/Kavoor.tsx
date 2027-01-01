@@ -32,6 +32,7 @@ import upcomingEvent1Img from "@/imports/upcoming event1.jpeg";
 import offerNewYearImg from "@/imports/offer-new-year.jpg";
 import offerRelaxRechargeImg from "@/imports/offer-relax-recharge.jpg";
 import offerChristmasNewYearImg from "@/imports/offer-christmas-new-year.jpg";
+import offerNewYear15DecImg from "@/imports/offer-new-year-15dec.jpg";
 import GymStatusBadge from "@/components/GymStatusBadge";
 import FreeTrialModal from "@/components/FreeTrialModal";
 import MobileQuickBar from "@/components/MobileQuickBar";
@@ -1803,6 +1804,11 @@ function About() {
             intervalMs={1000}
             images={[
               { src: abtImg, alt: "AB Fitness Hub Kavoor team celebration" },
+              {
+                src: offerNewYear15DecImg,
+                alt: "New Year Special Offer — General, Students, MMA & Yoga",
+                fit: "contain",
+              },
               { src: galleryImg1, alt: "AB Fitness Hub Kavoor gym floor" },
               { src: galleryImg2, alt: "Strength training area at Kavoor" },
               { src: galleryImg3, alt: "Modern gym equipment at Kavoor" },
@@ -3956,6 +3962,11 @@ const EVENTS: EventItem[] = [
 // ─── EVENTS ───────────────────────────────────────────────────────────────────
 // ─── EVENTS & OFFERS (3-CARD CENTERED AUTO-SLIDER) ───────────────────────────
 const OFFER_POSTERS = [
+  {
+    id: "new-year-offer-15dec",
+    title: "New Year Special Offer (15 Dec)",
+    image: offerNewYear15DecImg,
+  },
   {
     id: "christmas-new-year-offer",
     title: "Christmas & New Year Offer",

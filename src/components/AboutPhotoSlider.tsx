@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 export type AboutSlide = {
   src: string;
   alt: string;
+  fit?: "cover" | "contain";
 };
 
 export default function AboutPhotoSlider({
@@ -28,23 +29,37 @@ export default function AboutPhotoSlider({
 
   return (
     <div
-      className="relative w-full h-[440px] rounded-[20px] overflow-hidden bg-black"
+      className="relative w-full h-[440px] rounded-[20px] overflow-hidden bg-[#0a0a0a]"
       style={{ border: `1px solid ${accent}33` }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {images.map((img, i) => (
-        <img
-          key={img.src}
-          src={img.src}
-          alt={img.alt}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out"
-          style={{
-            objectPosition: "center",
-            opacity: i === idx ? 1 : 0,
-          }}
-        />
-      ))}
+      {images.map((img, i) => {
+        const isActive = i === idx;
+        const isContain = img.fit === "contain";
+        return (
+          <div
+            key={img.src}
+            className="absolute inset-0 transition-opacity duration-500 ease-in-out"
+            style={{ opacity: isActive ? 1 : 0 }}
+          >
+            {isContain && (
+              <img
+                src={img.src}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35 pointer-events-none"
+              />
+            )}
+            <img
+              src={img.src}
+              alt={img.alt}
+              className={`relative z-10 w-full h-full ${isContain ? "object-contain" : "object-cover"}`}
+              style={{ objectPosition: "center" }}
+            />
+          </div>
+        );
+      })}
 
       {/* Subtle bottom gradient for dot visibility */}
       <div
